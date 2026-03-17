@@ -1,5 +1,6 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
+#include "filemanage.hpp"
 
 //основной включатель плеера
 bool is_running{true};
@@ -19,6 +20,11 @@ int main(int argc, char *argv[])
     SDL_Window *window{NULL};
     window = SDL_CreateWindow("Медиаплеер", Width , Height , 0);
 
+    char* path{NULL};
+
+    getFileName();
+
+    
 
     while(is_running)
     {
@@ -32,6 +38,7 @@ int main(int argc, char *argv[])
                 break;
             }
         }
+
 
         SDL_Delay(10);
     }
